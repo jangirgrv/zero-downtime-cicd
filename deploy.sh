@@ -20,7 +20,7 @@ fi
 NEW_CONTAINER="${APP_NAME}_${TARGET_SLOT}"
 OLD_CONTAINER="${APP_NAME}_${OLD_SLOT}"
 
-docker pull "$IMAGE_TAG"
+docker pull "$IMAGE_TAG" || true
 docker rm -f "$NEW_CONTAINER" >/dev/null 2>&1 || true
 
 docker run -d \
