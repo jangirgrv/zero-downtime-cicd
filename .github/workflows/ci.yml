@@ -33,7 +33,7 @@ jobs:
         run: ruff check app/
 
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Login to GHCR on main push
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
